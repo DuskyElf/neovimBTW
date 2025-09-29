@@ -3,7 +3,7 @@ if vim.g.did_load_treesitter_plugin then
 end
 vim.g.did_load_treesitter_plugin = true
 
--- nvim-treesitter-textobjects
+-- nvim-treesitter-textobjects (new main-branch API, no configs.setup)
 
 -- select
 vim.keymap.set({ 'x', 'o' }, 'af', function()
@@ -20,6 +20,31 @@ vim.keymap.set({ 'x', 'o' }, 'ic', function()
 end, {  })
 vim.keymap.set({ 'x', 'o' }, 'as', function()
   require('nvim-treesitter-textobjects.select').select_textobject('@local.scope', 'locals')
+end, {  })
+-- extra selects ported from pre-rebase configs.setup (same captures, new API)
+vim.keymap.set({ 'x', 'o' }, 'aC', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@call.outer', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'iC', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@call.inner', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'ai', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@conditional.outer', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'ii', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@conditional.inner', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'al', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@loop.outer', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'il', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@loop.inner', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'aP', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@parameter.outer', 'textobjects')
+end, {  })
+vim.keymap.set({ 'x', 'o' }, 'iP', function()
+  require('nvim-treesitter-textobjects.select').select_textobject('@parameter.inner', 'textobjects')
 end, {  })
 
 -- swap
@@ -55,7 +80,6 @@ end, { desc = 'previous [p]arameter (start)' })
 vim.keymap.set({ 'n', 'x', 'o' }, '[P', function()
   require('nvim-treesitter-textobjects.move').goto_previous_end('@parameter.outer', 'textobjects')
 end, { desc = 'previous [P]arameter (end)' })
-
 
 require('treesitter-context').setup {
   max_lines = 3,
