@@ -173,6 +173,22 @@
         "type": "github"
       }
     },
+    "lean-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792883144,
+        "narHash": "sha256-zLHMrb0vW9LMuOQQNJmT6Mpe2Gcs7KiMSrNF793IZ9c=",
+        "owner": "Julian",
+        "repo": "lean.nvim",
+        "rev": "dc27730b63801652c6af251ac5e2c61cf5584890",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Julian",
+        "repo": "lean.nvim",
+        "type": "github"
+      }
+    },
     "luvit-meta": {
       "flake": false,
       "locked": {
@@ -270,6 +286,7 @@
         "fff-nvim": "fff-nvim",
         "flake-utils": "flake-utils_2",
         "gen-luarc": "gen-luarc",
+        "lean-nvim": "lean-nvim",
         "nixpkgs": "nixpkgs_3"
       }
     },

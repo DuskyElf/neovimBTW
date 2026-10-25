@@ -93,6 +93,7 @@ with final.pkgs.lib; let
     # ^ libraries that other plugins depend on
 
     # bleeding-edge plugins from flake inputs
+    (mkNvimPlugin inputs.lean-nvim "lean.nvim") # Lean 4 (LSP + infoview) | https://github.com/Julian/lean.nvim
     # (mkNvimPlugin inputs.wf-nvim "wf.nvim") # (example) keymap hints | https://github.com/Cassin01/wf.nvim
     # ^ bleeding-edge plugins from flake inputs
   ];
