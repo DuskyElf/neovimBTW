@@ -104,6 +104,19 @@ with final.pkgs.lib; let
     nil # nix LSP
   ];
 in {
+  # nixpkgs pins copilot.lua v2.0.4 with a stale hash (upstream moved the tag).
+  # Pin the commit the tag currently points at until nixpkgs catches up.
+  vimPlugins = prev.vimPlugins // {
+    copilot-lua = prev.vimPlugins.copilot-lua.overrideAttrs (old: {
+      src = prev.fetchFromGitHub {
+        owner = "zbirenbaum";
+        repo = "copilot.lua";
+        rev = "b1482409cefe8b201f89122c682189fabf0436da";
+        hash = "sha256-05f76OeWBlFmlUh90tH4XMMKfNI1jnhuIJDqYPPQokA=";
+      };
+    });
+  };
+
   # This is the neovim derivation
   # returned by the overlay
   neovimBTW = mkNeovim {
