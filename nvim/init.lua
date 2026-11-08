@@ -40,6 +40,13 @@ opt.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:]]
 opt.cmdheight = 0
 opt.colorcolumn = '100'
 
+opt.wrap = true
+opt.linebreak = true
+opt.breakindent = true
+opt.showbreak = '↪ '
+opt.textwidth = 0
+opt.wrapmargin = 0
+
 -- Configure Neovim diagnostic messages
 local function prefix_diagnostic(prefix, diagnostic)
   return string.format(prefix .. ' %s', diagnostic.message)
