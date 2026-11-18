@@ -48,7 +48,7 @@ with final.pkgs.lib; let
     # ^ nvim-cmp extensions
 
     # productivity
-    obsidian-nvim
+    # obsidian-nvim # errors at startup without an existing workspace
     # ^ productivity
 
     # git integration plugins

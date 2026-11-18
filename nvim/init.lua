@@ -6,7 +6,7 @@ local cmd = vim.cmd
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- for markdown files with obsidian
+-- hide markdown syntax so notes read as prose
 vim.opt_local.conceallevel = 2
 
 opt.path = vim.o.path .. '**'
