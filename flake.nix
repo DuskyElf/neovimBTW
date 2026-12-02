@@ -1,35 +1,32 @@
+# Pins live in .tack/: pins.toml states intent, pins.lock.json names the exact
+# commits, and `import ./.tack` returns them as flake-shaped inputs. That import
+# is the only dependency line here, so this is still a normal flake: `nix build
+# .#nvim`, `nix flake show`, and the dotfiles wrapper taking this repo as an
+# input all work. The dev shell is shell.nix, see the note there.
 {
   description = "Neovim derivation";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    flake-utils.url = "github:numtide/flake-utils";
-    gen-luarc.url = "github:mrcjkb/nix-gen-luarc-json";
-    fff-nvim.url = "github:dmtrKovalenko/fff.nvim";
-    lean-nvim = {
-      url = "github:Julian/lean.nvim";
-      flake = false;
+  outputs = { self, ... }@args: let
+    pins = (import ./.tack) {
+      overrides = args.tackOverrides or {};
     };
-
-    # Add bleeding-edge plugins here.
-    # They can be updated with `nix flake update` (make sure to commit the generated flake.lock)
-    # wf-nvim = {
-    #   url = "github:Cassin01/wf.nvim";
-    #   flake = false;
-    # };
-  };
-
-  outputs = inputs @ {
-    self,
-    nixpkgs,
-    flake-utils,
-    ...
-  }: let
-    systems = builtins.attrNames nixpkgs.legacyPackages;
+    # A `fetch` pin is a bare store path, but the overlay reads
+    # src.lastModifiedDate off lean-nvim. Fetching the same locked rev through
+    # fetchTree gives back the flake-shaped input that `flake = false` used to
+    # be, at the same store path.
+    inputs =
+      pins
+      // {
+        lean-nvim = builtins.fetchTree {
+          type = "github";
+          inherit (pins._meta.lean-nvim) owner repo rev narHash lastModified;
+        };
+      };
+    systems = builtins.attrNames inputs.nixpkgs.legacyPackages;
     neovim-overlay = import ./nix/neovim-overlay.nix {inherit inputs;};
   in
-    flake-utils.lib.eachSystem systems (system: let
-      pkgs = import nixpkgs {
+    inputs.flake-utils.lib.eachSystem systems (system: let
+      pkgs = import inputs.nixpkgs {
         inherit system;
         overlays = [
           # Import the overlay, so that the final Neovim derivation(s) can be accessed via pkgs.<nvim-pkg>

@@ -1,0 +1,41 @@
+# Dependency pins for neovimBTW.
+#
+# pins.toml states intent and is public. `tack update` writes the exact commits
+# to pins.lock.json, which is tracked here because this repo is public.
+# `import ./.tack` returns these as flake-shaped inputs, and that is all
+# flake.nix and shell.nix do with dependencies, so everything downstream still
+# sees a normal flake.
+
+[tack]
+# The dotfiles consume this repo as a path: pin and override `nixpkgs` through
+# their [all_follow]; this flag is what lets that override reach these pins, so
+# the Neovim build uses the dotfiles' nixpkgs instead of dragging its own.
+recomposable = true
+
+[shorturls]
+gh = "github:{path}"
+
+[all_follow]
+# One nixpkgs reaches the whole tree instead of each dependency dragging its
+# own. A pin that needs a different channel says so in its own follows.
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "gh:NixOS/nixpkgs/nixos-26.05"
+
+[inputs.flake-utils]
+url = "gh:numtide/flake-utils"
+
+[inputs.gen-luarc]
+url = "gh:mrcjkb/nix-gen-luarc-json"
+
+# Upstream renamed fff.nvim to fff. The old name redirects for git but not for
+# the API tack resolves with, so the current name is pinned.
+[inputs.fff-nvim]
+url = "gh:dmtrKovalenko/fff"
+
+# Read as a source tree, not evaluated as a flake: the overlay builds it into a
+# plugin with buildVimPlugin.
+[inputs.lean-nvim]
+url = "gh:Julian/lean.nvim"
+type = "fetch"
