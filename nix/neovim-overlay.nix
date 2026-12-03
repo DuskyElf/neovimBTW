@@ -74,7 +74,10 @@ with final.pkgs.lib; let
     # ^ language support
 
     # navigation/editing enhancement plugins
-    (inputs.fff-nvim.outputs.packages.${pkgs.stdenv.hostPlatform.system}.fff-nvim)
+    # nixpkgs ships the same fff-nvim release, built by Hydra and cached, so
+    # no machine compiles the flake's crane toolchain for it. Same upstream
+    # version as the old flake pin.
+    (inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vimPlugins.fff-nvim)
     mini-pairs
     vim-unimpaired # predefined ] and [ navigation keymaps | https://github.com/tpope/vim-unimpaired/
     nvim-surround # https://github.com/kylechui/nvim-surround/

@@ -1,19 +1,10 @@
 {
   "$declared": {
-    "fff-nvim": "github:dmtrKovalenko/fff",
     "flake-utils": "github:numtide/flake-utils",
     "gen-luarc": "github:mrcjkb/nix-gen-luarc-json",
     "lean-nvim": "github:Julian/lean.nvim",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05"
-  },
-  "fff-nvim": {
-    "type": "github",
-    "owner": "dmtrKovalenko",
-    "repo": "fff",
-    "rev": "eb584015bb6bb77a3f93e84520a8e47379ab8435",
-    "narHash": "sha256-BiVU4jeckH4MM/j3w+aA5IQ1DQoV35STOHnmkfKDw5s=",
-    "lastModified": 1795398129,
-    "public": true
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
+    "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable"
   },
   "flake-utils": {
     "type": "github",
@@ -53,6 +44,15 @@
     "rev": "8c5f4a7eea85fbc561588082cbc4da65305f3cda",
     "narHash": "sha256-1y2szwdr6vwZPJjJIPUh8pK+OFvCTaKpjpRpqIEb+dA=",
     "lastModified": 1796098639,
+    "public": true
+  },
+  "nixpkgs-unstable": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
     "public": true
   }
 }

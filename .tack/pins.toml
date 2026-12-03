@@ -29,13 +29,11 @@ url = "gh:numtide/flake-utils"
 [inputs.gen-luarc]
 url = "gh:mrcjkb/nix-gen-luarc-json"
 
-# Upstream renamed fff.nvim to fff. The old name redirects for git but not for
-# the API tack resolves with, so the current name is pinned.
-[inputs.fff-nvim]
-url = "gh:dmtrKovalenko/fff"
-
 # Read as a source tree, not evaluated as a flake: the overlay builds it into a
 # plugin with buildVimPlugin.
 [inputs.lean-nvim]
 url = "gh:Julian/lean.nvim"
 type = "fetch"
+
+[inputs.nixpkgs-unstable]
+url = "gh:NixOS/nixpkgs/nixos-unstable"
