@@ -28,6 +28,14 @@
     inputs.flake-utils.lib.eachSystem systems (system: let
       pkgs = import inputs.nixpkgs {
         inherit system;
+        # 26.11's copilot.lua patches its server path to copilot-language-server,
+        # which carries the unfree GitHub-Copilot-License. Narrow predicate, not
+        # blanket allowUnfree: this repo is usable on any device.
+        config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (inputs.nixpkgs.lib.getName pkg) [
+            "copilot-language-server"
+          ];
         overlays = [
           # Import the overlay, so that the final Neovim derivation(s) can be accessed via pkgs.<nvim-pkg>
           neovim-overlay
